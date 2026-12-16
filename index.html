@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>
+    // Reload at the title. Keep section links intact on new visits and history navigation.
+    if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+      const previous = history.scrollRestoration;
+      history.scrollRestoration = "manual";
+      document.documentElement.dataset.resetScroll = "true";
+      if (location.hash) {
+        history.replaceState(history.state, "", location.pathname + location.search);
+      }
+      window.addEventListener("pageshow", () => {
+        window.scrollTo({ top: 0, behavior: "instant" });
+        delete document.documentElement.dataset.resetScroll;
+        requestAnimationFrame(() => { history.scrollRestoration = previous; });
+      }, { once: true });
+    }
+  </script>
+  <title>Aero3R — Geo-Visibility-Aware Context Construction for Reliable Large-Scale UAV Reconstruction</title>
+  <meta name="description" content="Aero3R is a training-free, model-agnostic geo-visibility-aware context construction framework for reliable large-scale UAV 3D reconstruction. AAAI 2027.">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/aero3r-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Sticky Navigation (appears smoothly after scrolling past Header) -->
+  <nav class="secnav" id="secnav" aria-label="Section navigation">
+    <div class="secnav-inner">
+      <a class="secnav-brand" href="#top">
+        <img src="assets/brand/aero3r-mark.svg" alt="" width="22" height="22">
+        <span><span class="accent-aero">Aero</span>3R</span>
+      </a>
+      <div class="secnav-links" id="secnavLinks">
+        <a href="#overview">Video</a>
+        <a href="#abstract">Abstract</a>
+        <a href="#studio">3D Showcase</a>
+        <a href="#comparisons">Comparisons</a>
+        <a href="#method">Method</a>
+        <a href="#citation">Citation</a>
+      </div>
+      <a class="secnav-code" href="https://github.com/awwwja/Aero3R" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.3 11.3 0 0 0-3.58 22c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.31-1.26-1.66-1.26-1.66-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.57 0-1.24.44-2.25 1.16-3.04-.11-.28-.5-1.44.11-3 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.65 0c2.15-1.46 3.1-1.16 3.1-1.16.62 1.56.23 2.72.11 3 .73.79 1.16 1.8 1.16 3.04 0 4.33-2.63 5.28-5.14 5.56.4.35.76 1.04.76 2.1v3.1c0 .3.2.65.78.54A11.3 11.3 0 0 0 12 .9"/></svg>
+        <span>Code</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       01 — HEADER (Compact Academic Hero)
+  ============================================================ -->
+  <header class="hero" id="top">
+    <div class="container hero-inner">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="assets/brand/aero3r-mark.svg" alt="Aero3R emblem" width="48" height="48">
+        <h1 class="brand-title"><span class="accent-aero">Aero</span>3R</h1>
+      </div>
+      <p class="pub-subtitle">Geo-Visibility-Aware Context Construction <span>for Reliable <span class="title-term">Large-Scale</span> UAV Reconstruction</span></p>
+
+      <div class="authors">
+        <span>Wenjie Wang<sup>1*</sup>,</span>
+        <span>Wenbo Zhang<sup>1*</sup>,</span>
+        <span>Yunzhi Zhuge<sup>1</sup>,</span>
+        <span>Ping Hu<sup>2</sup>,</span>
+        <span>Dong Wang<sup>1</sup>,</span>
+        <span>Lu Zhang<sup>1†</sup></span>
+      </div>
+      <div class="meta-line">
+        <span class="institutions">
+          <span><sup>1</sup>Dalian University of Technology</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span><sup>2</sup>VinUniversity</span>
+        </span>
+        <span class="sep hide-sm" aria-hidden="true">|</span>
+        <span class="credits"><sup>*</sup>Equal contribution &nbsp; <sup>†</sup>Corresponding author</span>
+      </div>
+      <div class="venue">AAAI 2027</div>
+
+      <nav class="resource-bar" aria-label="Paper resources">
+        <a id="linkPaper" class="res-btn is-disabled" href="#top" aria-disabled="true" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg>
+          <span>Paper</span>
+          <em class="soon">Soon</em>
+        </a>
+        <a id="linkArxiv" class="res-btn is-disabled" href="#top" aria-disabled="true" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 19 19 4M5 5l14 14"/></svg>
+          <span>arXiv</span>
+          <em class="soon">Soon</em>
+        </a>
+        <a id="linkCode" class="res-btn is-primary" href="https://github.com/awwwja/Aero3R" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.3 11.3 0 0 0-3.58 22c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.31-1.26-1.66-1.26-1.66-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.57 0-1.24.44-2.25 1.16-3.04-.11-.28-.5-1.44.11-3 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.65 0c2.15-1.46 3.1-1.16 3.1-1.16.62 1.56.23 2.72.11 3 .73.79 1.16 1.8 1.16 3.04 0 4.33-2.63 5.28-5.14 5.56.4.35.76 1.04.76 2.1v3.1c0 .3.2.65.78.54A11.3 11.3 0 0 0 12 .9"/></svg>
+          <span>Code</span>
+        </a>
+        <a class="res-btn" href="#studio">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12v9M12 12 4 7.5"/></svg>
+          <span>Interactive 3D</span>
+        </a>
+        <a class="res-btn" href="#citation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 12q0-6 7-7v3q-4 1-4 4h4v8H4Zm10 0q0-6 7-7v3q-4 1-4 4h4v8h-7Z"/></svg>
+          <span>Citation</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================================================
+         02 — OVERVIEW VIDEO
+    ============================================================ -->
+    <section class="section overview-section" id="overview" aria-label="Aero3R overview video">
+      <div class="container video-wrap">
+        <figure class="video-frame" id="overview-video-stage">
+          <div class="video-viewport" id="overview-video-host">
+            <img class="video-poster-bg" id="overviewPosterImg" src="assets/img/video-poster.webp" alt="Aero3R overview video poster" fetchpriority="high" decoding="async">
+            <div class="video-scrim" aria-hidden="true"></div>
+            <div class="video-slot-card">
+              <div class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M8.5 5.5v13l10.5-6.5z"/></svg>
+              </div>
+              <strong>Overview Video</strong>
+              <span>Coming soon</span>
+            </div>
+          </div>
+        </figure>
+        <div class="chapter-row" id="overviewChapters" hidden aria-label="Video chapters"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         03 — ABSTRACT
+    ============================================================ -->
+    <section class="section section-alt" id="abstract">
+      <div class="container narrow">
+        <h2 class="sec-title">Abstract</h2>
+        <p class="abstract-text">
+          Recent feed-forward visual geometry models provide a promising alternative for efficient reconstruction from large-scale collections of uncalibrated UAV images. However, existing scaling strategies mainly focus on reducing the computational cost of global multi-view reasoning or decomposing image collections into smaller subsets, while ensuring the geometric coherence of the resulting inference contexts remains challenging, especially for complex UAV scenarios. To address this issue, we propose <strong>Aero3R</strong>, a geo-visibility-aware context construction framework for scalable UAV reconstruction. Aero3R estimates geo-visibility relationships among unordered UAV observations by jointly exploiting geographic priors and visual evidence, and organizes them into coherent, capacity-bounded inference contexts. These contexts are independently reconstructed using frozen feed-forward geometry models and subsequently integrated through shared observations for global assembly. Without modifying the underlying reconstruction backbone or requiring additional training, Aero3R enables scalable inference while improving the geometric consistency of local reconstructions. Extensive experiments on three UAV reconstruction benchmarks demonstrate that Aero3R consistently improves reconstruction quality across different feed-forward geometry backbones and enables scalable reconstruction of large image collections.
+        </p>
+
+        <dl class="facts-bar" aria-label="Benchmark and framework summary">
+          <div><dt>13 / 13</dt><dd>UAV scenes solved</dd></div>
+          <div><dt>18,493</dt><dd>Evaluated aerial images</dd></div>
+          <div><dt>≤ 148</dt><dd>Bounded frames / context</dd></div>
+          <div><dt>0</dt><dd>Training or global BA</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         04 — UNIFIED INTERACTIVE 3D SHOWCASE
+         (Top: Fullscreen-ready 3D Canvas | Bottom: Integrated 3×2 Visual Scene Selector)
+    ============================================================ -->
+    <section class="section studio-section" id="studio">
+      <div class="container xwide">
+        <div class="sec-head compact">
+          <h2 class="sec-title">Interactive 3D Showcase</h2>
+          <p class="sec-lead">Choose a scene marked 3D. Explore the point cloud, select contexts to see which images they share, or inspect the camera poses.</p>
+          <p class="studio-usage" id="studioUsage">Data Saver loads fewer points by default. Higher quality in <strong>Settings</strong> takes longer and uses more data and GPU memory.</p>
+        </div>
+
+        <div class="studio-frame" id="studioFrame" data-bg="light">
+          <!-- Minimal Top Control Bar -->
+          <div class="studio-topbar">
+            <div class="seg-control" id="studioLayerTabs" role="tablist" aria-label="3D display layer">
+              <button type="button" class="is-active" data-layer="cloud" role="tab" aria-selected="true">Point Cloud</button>
+              <button type="button" data-layer="contexts" role="tab" aria-selected="false">Contexts</button>
+              <button type="button" data-layer="cameras" role="tab" aria-selected="false">Cameras</button>
+            </div>
+
+            <div class="studio-tools">
+              <div class="seg-control" aria-label="Camera viewpoint presets">
+                <button type="button" class="is-active" data-preset="top" title="Top-down view">Top</button>
+                <button type="button" data-preset="oblique" title="Oblique 3D view">Oblique</button>
+                <button type="button" data-preset="closeup">Detail A</button>
+                <button type="button" data-preset="road">Detail B</button>
+                <button type="button" data-preset="reset" title="Reset view" aria-label="Reset camera">↺</button>
+              </div>
+
+              <span class="quality-guide">
+                <span id="qualityTip" hidden>Adjust quality here <svg viewBox="0 0 32 16" width="32" height="16" aria-hidden="true"><path d="M1 12 Q14 1 29 8 M23 2 L30 8 L22 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <button type="button" class="tool-icon-btn" id="studioSettingsBtn" aria-expanded="false" aria-controls="studioSettingsPanel" title="Adjust quality and viewer settings" aria-label="Quality and viewer settings">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+              </button>
+
+              </span>
+              <!-- Fullscreen Trigger -->
+              <button type="button" class="tool-icon-btn" id="studioFullscreenBtn" title="Toggle fullscreen" aria-label="Toggle fullscreen">
+                <svg class="icon-expand" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                <svg class="icon-compress" viewBox="0 0 24 24" aria-hidden="true" hidden><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 14h6v6m10-10h-6V4M14 10l7-7M3 21l7-7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Collapsible Advanced Settings Popover -->
+          <aside class="settings-popover" id="studioSettingsPanel" hidden aria-label="3D viewer settings">
+            <div class="settings-header">
+              <span>Viewer Settings</span>
+              <button type="button" class="settings-close" id="studioSettingsClose" aria-label="Close settings">✕</button>
+            </div>
+            <div class="settings-body" id="studioSettingsBody">
+              <label class="setting-row"><span class="setting-label">Point cloud quality</span>
+                <select id="studioDensity" autocomplete="off">
+                  <option selected value="base">Data Saver</option>
+                  <option value="12">Light · 1/12</option>
+                  <option value="6">Standard · 1/6</option>
+                  <option value="4">Fine · 1/4</option>
+                </select>
+                <small id="studioEstimate"></small>
+              </label>
+              <div>
+                <label class="setting-toggle"><span>Adaptive point density</span><input type="checkbox" id="studioDetail" checked aria-describedby="detailHelp" autocomplete="off"></label>
+                <small id="detailHelp">Zooming in uses more data.</small>
+              </div>
+              <label class="setting-toggle"><span>Eye-dome lighting</span><input type="checkbox" id="studioEDL"></label>
+              <label class="setting-row">
+                <span class="setting-label">Point size <strong class="mono" id="valPointSize">1.5</strong></span>
+                <input type="range" id="ctrlPointSize" min="0.5" max="3.0" step="0.1" value="1.5">
+              </label>
+
+              <div class="setting-row">
+                <span class="setting-label">Background</span>
+                <div class="seg-control compact-seg" id="ctrlBackground" role="group" aria-label="Viewport background">
+                  <button type="button" class="is-active" data-bg="light">Light</button>
+                  <button type="button" data-bg="dark">Dark</button>
+                </div>
+              </div>
+
+            </div>
+          </aside>
+
+          <!-- Contextual Anchor Legend (only in Contexts / Cameras mode) -->
+          <div class="studio-legend" id="studioLegend" hidden>
+            <span><i class="dot-ctx"></i>Local contexts</span>
+            <span><i class="dot-anchor"></i>Shared images</span>
+          </div>
+
+          <!-- Pure Clean White 3D Canvas Host -->
+          <div class="studio-viewport" id="studio-canvas-host" data-mounted="false">
+            <img class="studio-fallback-img" id="studioFallbackImg" src="assets/thumbs/hav.jpg" alt="HAV UAV 3D reconstruction preview">
+            <div class="studio-slot-note" id="studioSlotNote">Scene preview</div>
+          </div>
+
+          <!-- Integrated Bottom Telemetry Bar -->
+          <div class="studio-bottombar">
+            <div class="studio-meta">
+              <strong id="studioSceneName">Residence</strong>
+              <span class="sep">·</span>
+              <span id="studioSceneDataset">UrbanScene3D</span>
+              <span class="sep">·</span>
+              <span class="mono" id="studioSceneStats">2,582 images · 54 contexts · R = 24.9 m</span>
+            </div>
+            <div class="studio-hint mono" id="studioHint">Drag to orbit · Scroll to zoom · Right-drag to pan</div>
+          </div>
+        </div>
+
+        <!-- Integrated 3×2 Visual Scene Selector (Hover orbit preview · Click loads above in place) -->
+        <div class="scene-selector-block">
+          <div class="scene-grid" id="sceneGrid" role="group" aria-label="Select 3D reconstruction scene"></div>
+          <div class="scene-expand-row">
+            <button type="button" class="text-toggle-btn" id="sceneExpandBtn" aria-expanded="false">
+              <span>Show all 13 benchmark scenes</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         05 — QUALITATIVE COMPARISONS
+    ============================================================ -->
+    <section class="section section-alt" id="comparisons">
+      <div class="container">
+        <div class="sec-head compact">
+          <h2 class="sec-title">Qualitative Comparisons</h2>
+          <p class="sec-lead" id="compHint">Hover or tap to inspect matching details. Adjust magnification with the scroll wheel or + and −.</p>
+        </div>
+        <div class="comp-bar">
+          <div class="seg-control" id="compLayoutTabs" role="group" aria-label="View layout"></div>
+          <div class="comp-group">
+            <span class="bar-label" id="compMethodLabel">Compare with</span>
+            <div class="seg-control" id="compBaselineTabs" role="group" aria-labelledby="compMethodLabel"></div>
+          </div>
+        </div>
+        <div class="comp-grid" id="compGrid">
+          <figure class="comp-pane">
+            <figcaption><strong></strong></figcaption>
+            <div class="comp-view" tabindex="0" aria-describedby="compHint">
+              <img alt="" decoding="async" draggable="false">
+              <span class="comp-lens" aria-hidden="true"><img alt="" decoding="async" draggable="false"></span>
+            </div>
+          </figure>
+          <figure class="comp-pane">
+            <figcaption><strong></strong></figcaption>
+            <div class="comp-view" tabindex="0" aria-describedby="compHint">
+              <img alt="" decoding="async" draggable="false">
+              <span class="comp-lens" aria-hidden="true"><img alt="" decoding="async" draggable="false"></span>
+            </div>
+          </figure>
+        </div>
+        <div class="comp-bar comp-footer">
+          <span id="compSceneInfo"></span>
+          <div class="comp-zoom">
+            <button type="button" id="compLess" aria-label="Decrease magnification">−</button>
+            <output id="compZoom">3×</output>
+            <button type="button" id="compMore" aria-label="Increase magnification">+</button>
+          </div>
+        </div>
+        <div class="comp-scene-strip" id="compSceneCards" role="group" aria-label="Comparison scene"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         06 — METHOD (Stage-by-Stage Interactive Slot + Framework)
+    ============================================================ -->
+    <section class="section" id="method">
+      <div class="container xwide">
+        <div class="sec-head compact">
+          <h2 class="sec-title">Method</h2>
+          <p class="sec-lead">Horizontal geotags are used exclusively to build coherent, capacity-bounded contexts prior to geometry inference—leaving the frozen backbone and alignment objective untouched.</p>
+        </div>
+
+        <div class="method-steps" id="methodSteps" role="group" aria-label="Aero3R pipeline stages">
+          <button type="button" class="mstep" data-step="0" aria-pressed="false" aria-controls="frameworkZoomBtn">
+            <span class="mstep-num mono">01</span>
+            <div>
+              <strong>Geo-Visibility Relation Modeling</strong>
+              <p>Couple DINOv3-VLAD visual affinity with adaptive density radius <code>R</code> to reject distant lookalikes and non-overlapping neighbors.</p>
+            </div>
+          </button>
+          <button type="button" class="mstep" data-step="1" aria-pressed="false" aria-controls="frameworkZoomBtn">
+            <span class="mstep-num mono">02</span>
+            <div>
+              <strong>Geo-Visibility Context Formation</strong>
+              <p>Partition via Louvain, refine to ≤ 123 base frames, and bidirectionally share up to 25 boundary anchors per context.</p>
+            </div>
+          </button>
+          <button type="button" class="mstep" data-step="2" aria-pressed="false" aria-controls="frameworkZoomBtn">
+            <span class="mstep-num mono">03</span>
+            <div>
+              <strong>Reconstruction &amp; MST Assembly</strong>
+              <p>Reconstruct each context with a frozen 3R backbone, estimate confidence-weighted Huber IRLS Sim(3), and assemble along an overlap MST.</p>
+            </div>
+          </button>
+        </div>
+
+        <figure class="method-stage">
+          <div class="method-canvas-host" id="method-stage-host">
+            <div class="figure-frame zoomable" id="frameworkZoomBtn" role="button" tabindex="0" aria-label="Click to zoom full-resolution Aero3R framework diagram">
+              <div class="method-diagram">
+                <img src="assets/img/framework.webp" width="2717" height="1183" alt="Aero3R three-stage framework overview" loading="lazy" decoding="async">
+                <div class="method-dim-track" aria-hidden="true">
+                  <span class="method-focus"></span>
+                </div>
+              </div>
+              <span class="zoom-label">Click to zoom ⤢</span>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         07 — CITATION
+    ============================================================ -->
+    <section class="section section-alt" id="citation">
+      <div class="container narrow">
+        <h2 class="sec-title">Citation</h2>
+        <p class="sec-lead">The BibTeX entry will be available after publication.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container xwide footer-inner">
+      <a class="footer-brand" href="#top">
+        <img src="assets/brand/aero3r-mark.svg" alt="" width="22" height="22">
+        <span><span class="accent-aero">Aero</span>3R · AAAI 2027</span>
+      </a>
+      <div class="footer-links">
+        <a href="https://github.com/awwwja/Aero3R" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="#studio">3D Showcase</a>
+        <a href="#comparisons">Comparisons</a>
+        <a href="#citation">Citation</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Figure Lightbox -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Full resolution figure viewer">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close figure viewer">✕</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <script src="site-config.js"></script>
+  <script src="app.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>

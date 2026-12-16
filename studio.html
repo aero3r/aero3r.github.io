@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-studio>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aero3R reconstruction</title>
+<link rel="stylesheet" href="studio.css">
+<main>
+  <figure>
+    <canvas id="cloud" aria-label="Point cloud"></canvas>
+    <canvas id="frusta" hidden aria-hidden="true"></canvas>
+    <div id="msg" role="status">Loading reconstruction…</div>
+    <img hidden alt="">
+    <output id="state" aria-live="off"></output>
+    <button id="toggle" aria-controls="panel" aria-expanded="true" hidden>Hide panel</button>
+  </figure>
+  <aside id="panel" hidden>
+    <div class="row"><strong>Contexts</strong><span id="count"></span></div>
+    <div class="row"><input id="search" type="search" placeholder="IDs, e.g. 3, 8-15" aria-label="Filter context IDs"><button id="chosen" aria-pressed="false">Selected</button></div>
+    <div class="row actions"><button id="all">All</button><button id="none">Clear</button><button id="defaults">Default</button></div>
+    <div id="matches" hidden></div>
+    <div id="list" role="group" aria-label="Select contexts"></div>
+    <dl class="context-stats" aria-label="Selected contexts" aria-live="polite">
+      <div><dt>Images</dt><dd id="unique"></dd></div>
+      <div><dt><i id="sharedLegend" aria-hidden="true"></i>Anchors</dt><dd id="shared"></dd></div>
+    </dl>
+    <label><input id="isolate" type="checkbox"> Hide other points</label>
+    <label><input id="common" type="checkbox"> Anchors only</label>
+    <label><input id="ctrlHighlightAnchors" type="checkbox" checked> Highlight anchors in orange</label>
+    <label id="cameraOverlay"><input id="ctrlShowCameras" type="checkbox"> Overlay cameras on points</label>
+    <p id="empty" hidden></p>
+    <p>Anchors are images shared by selected contexts.</p>
+    <div id="cameraControls">
+      <div class="row"><label for="scale">Frustum size</label><output id="factor" style="margin-left:auto"></output><button id="autoScale" type="button" aria-pressed="true">Auto</button></div>
+      <input type="range" id="scale" min="0.2" max="2.4" step="0.05">
+      <label><input id="thin" type="checkbox" checked> Reduce overlap</label>
+      <label><input id="direction" type="checkbox" checked> Show orientation</label>
+      <p id="camInfo"></p>
+    </div>
+  </aside>
+</main>
+<!-- The parent stage owns these controls in embedded mode. -->
+<div hidden>
+  <select id="scene"></select><span id="summary"></span>
+  <button id="top"></button><button id="tilt"></button><button id="road"></button><button id="closeup"></button>
+  <input id="density" value="6"><span id="estimate"></span>
+  <input type="checkbox" id="detail"><input type="checkbox" id="edl"><input type="checkbox" id="color"><input type="checkbox" id="cams">
+</div>
+<script src="viewer.js"></script>
+</html>
