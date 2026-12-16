@@ -2,10 +2,5 @@ __pycache__/
 *.pyc
 .DS_Store
 serve_site.py
-CODEX_INTEGRATION.md
-assets/img/teaser.png
-assets/img/framework.png
-assets/img/framework.webp
-assets/img/framework_hd.png
 assets/img/framework_hd.webp
 assets/comparisons/
