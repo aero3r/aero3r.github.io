@@ -7,6 +7,12 @@
  *    renderers through `window.Aero3RStage` (see CODEX_INTEGRATION.md).
  */
 window.AERO3R_CONFIG = {
+  // Large images (43 comparison AVIFs + 400-DPI lossless framework diagram) stream from R2 in production,
+  // and from local disk when previewing on localhost / 127.0.0.1.
+  mediaBase: (location.hostname === "127.0.0.1" || location.hostname === "localhost")
+    ? ""
+    : "https://pub-81808b946b724865bc2e3e488f8bcb20.r2.dev/",
+
   links: {
     paper: "",
     arxiv: "",

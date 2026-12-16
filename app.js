@@ -517,7 +517,8 @@
     const MAX_CACHE = 8;
     const imgCache = new Map();
     const imgReady = new Set();
-    const imgSrc = (sceneId, key) => "assets/comparisons/" + sceneId + "_" + key + ".avif";
+    const mediaBase = cfg.mediaBase || "";
+    const imgSrc = (sceneId, key) => mediaBase + "assets/comparisons/" + sceneId + "_" + key + ".avif";
     function touchCache(src) {
       if (!imgCache.has(src)) return;
       const val = imgCache.get(src);
@@ -747,6 +748,10 @@
 
   // ---- 06 Method & Lightbox ----
   function initMethodAndExtras() {
+    const fwImg = $("frameworkImg");
+    if (fwImg && fwImg.dataset.src) {
+      fwImg.src = (cfg.mediaBase || "") + fwImg.dataset.src;
+    }
     const diagram = $("frameworkZoomBtn");
     const stepBtns = Array.from(document.querySelectorAll("#methodSteps .mstep"));
     const applyDiagramFocus = (step) => {
