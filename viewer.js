@@ -918,16 +918,38 @@ async function init() {
     const unit = 2 * d * Math.tan(meta.fov * Math.PI / 360) / camera.zoom / canvas.clientHeight
     center.add(new T.Vector3(-dx * unit, dy * unit, 0).applyQuaternion(camera.quaternion))
   }
-  canvas.onpointerdown = e => { if (mode !== 'ref') { drag = e; canvas.setPointerCapture(e.pointerId) } }
-  canvas.onlostpointercapture = () => { drag = null; if (moving) { clearTimeout(timer); moving = false; update() } }
-  canvas.oncontextmenu = e => e.preventDefault()
-  canvas.onpointermove = e => {
-    if (!drag || drag.pointerId !== e.pointerId) return
-    const dx = e.clientX - drag.clientX, dy = e.clientY - drag.clientY
-    if (e.buttons === 2 || e.shiftKey) pan(dx, dy)
-    else { angle -= dx * 0.007; pitch = Math.max(-1.48, Math.min(1.48, pitch + dy * 0.007)) }
-    drag = e; motion()
+  function endDrag() {
+    if (!drag) return
+    drag = null
+    if (moving) { clearTimeout(timer); moving = false; update() }
   }
+  canvas.onpointerdown = e => {
+    if (mode === 'ref') return
+    if (e.button === 1) e.preventDefault()
+    drag = {
+      id: e.pointerId,
+      type: e.pointerType,
+      x: e.clientX,
+      y: e.clientY,
+      pan: e.button === 2 || e.button === 1 || e.buttons === 2 || e.buttons === 4 || e.shiftKey || e.ctrlKey
+    }
+    try { canvas.setPointerCapture(e.pointerId) } catch {}
+  }
+  canvas.oncontextmenu = e => e.preventDefault()
+  window.addEventListener('pointermove', e => {
+    if (!drag) return
+    if (drag.type !== 'mouse' && drag.id !== e.pointerId) return
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y
+    if (!dx && !dy) return
+    if (drag.pan || e.buttons === 2 || e.buttons === 4 || e.shiftKey) pan(dx, dy)
+    else { angle -= dx * 0.007; pitch = Math.max(-1.48, Math.min(1.48, pitch + dy * 0.007)) }
+    drag.x = e.clientX; drag.y = e.clientY; motion()
+  })
+  window.addEventListener('pointerup', e => {
+    if (drag && (drag.type === 'mouse' || drag.id === e.pointerId)) endDrag()
+  })
+  window.addEventListener('pointercancel', endDrag)
+  window.addEventListener('blur', endDrag)
   canvas.ondblclick = e => {
     if (mode === 'ref') return
     pan(canvas.clientWidth / 2 - e.offsetX, canvas.clientHeight / 2 - e.offsetY)
