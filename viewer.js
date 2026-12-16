@@ -296,12 +296,13 @@ async function init() {
       w = Math.round(cw * s)
       h = Math.round(ch * s)
     } else {
-      // Stationary HD: match Codex's crisp 2200x1600 supersampled sharpness while matching aspect!
+      // Stationary HD: uniform scale capped at 2200x1600 so w/h ALWAYS matches cw/ch (no horizontal squish)
       const saver = embedded && !$('detail').checked
-      const targetScale = Math.min(2200 / cw, 1600 / ch, saver ? 1.5 : Math.max(2.0, dpr))
-      const nativeScale = saver ? Math.min(dpr,1.5) : dpr
-      w = Math.min(2200, Math.max(Math.round(cw * nativeScale), Math.round(cw * targetScale)))
-      h = Math.min(1600, Math.max(Math.round(ch * nativeScale), Math.round(ch * targetScale)))
+      const maxScale = Math.min(2200 / cw, 1600 / ch)
+      const desired = saver ? Math.min(dpr, 1.5) : Math.max(2.0, dpr)
+      const s = Math.min(desired, maxScale)
+      w = Math.max(1, Math.round(cw * s))
+      h = Math.max(1, Math.round(ch * s))
     }
     if (w !== rtW || h !== rtH || moving !== lastMovingFlag) {
       rtW = w; rtH = h; lastMovingFlag = moving
