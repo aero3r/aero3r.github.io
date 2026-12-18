@@ -978,14 +978,21 @@ code {
 .copy-btn svg { width: 14px; height: 14px; }
 .bibtex-box {
   margin: 0;
-  padding: 18px 20px;
+  padding: 20px 22px;
   text-align: left;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  font: 12.8px/1.6 var(--font-mono);
+  font: 14px/1.65 var(--font-mono);
   color: var(--ink-body);
   overflow-x: auto;
+}
+.bibtex-box code {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  font: inherit;
+  color: inherit;
 }
 
 .site-footer {

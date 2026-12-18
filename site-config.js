@@ -14,7 +14,7 @@ window.AERO3R_CONFIG = {
     : "https://pub-81808b946b724865bc2e3e488f8bcb20.r2.dev/",
 
   links: {
-    paper: "https://arxiv.org/pdf/2612.28162",
+    paper: "",
     arxiv: "https://arxiv.org/abs/2612.28162",
     code: "https://github.com/awwwja/Aero3R"
   },
