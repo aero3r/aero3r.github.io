@@ -813,6 +813,29 @@
     $("lightboxClose")?.addEventListener("click", closeLightbox);
     box?.addEventListener("click", (e) => { if (e.target === box) closeLightbox(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && box && !box.hidden) closeLightbox(); });
+
+    // BibTeX Copy
+    const copyBtn = $("copyBibtex");
+    copyBtn?.addEventListener("click", async () => {
+      const text = $("bibtexCode")?.textContent || "";
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      copyBtn.classList.add("is-copied");
+      const label = copyBtn.querySelector("span");
+      if (label) label.textContent = "Copied ✓";
+      setTimeout(() => {
+        copyBtn.classList.remove("is-copied");
+        if (label) label.textContent = "Copy BibTeX";
+      }, 1800);
+    });
   }
 
   initHeaderAndNav();
